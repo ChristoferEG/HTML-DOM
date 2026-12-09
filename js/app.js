@@ -1,13 +1,37 @@
-const text = document.getElementById("text");
-const button = document.getElementById("button0");
-text.innerText = "hola";
+let entires = [];
 
-button.addEventListener("click", () => {
-  changeText()
+const textInput = document.getElementById("textInput");
+const warning = document.getElementById("warning");
+const saveButton = document.getElementById("saveButton");
+
+
+saveButton.addEventListener("click", () => {
+  storeInput();
+  showInput();
 })
 
-function changeText() {
-  button.innerText = "Buenas";
+textInput.addEventListener("focusout", () => {
+  console.log(checkInput(textInput.value));
+
+  if (!checkInput(textInput.value)) {
+    warning.innerText = "Existerar ej"
+  }
+  else {
+    warning.innerText = "!!!"
+  }
+})
+
+function checkInput(personnummer) {
+  return personnummer.length === 10 || personnummer.length === 12;
 }
 
+function storeInput() {
+  entires.push(textInput.value);
+}
 
+function showInput() {
+  entires.forEach((element) => {
+    console.log(element);
+  })
+
+}
